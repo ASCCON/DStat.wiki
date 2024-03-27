@@ -34,4 +34,39 @@ To select an Issue:
   + Under "What's next?", select "Checkout locally" and then select the "Create branch" button. A new dialogue box will appear with the Git commands that may be copied to update your local repo with the new development Branch. 
 
 ### Edit the Code
-The code and documentation 
+The code and documentation demonstrate a consistent format which should describe how additional efforts should be made. 
+
+### Commit the Code
+Please use Smart Commits when making a final commit. Intermediate commits must include _at least_ one line of explanatory text, e.g:
+```shell
+example$ git commit -S -am 'Testing circular list performance enhancement.'
+```
+
+Note that commit comments, like code comments, may be terse as long as they are reasonably clear, contextually obvious, and reasonably well-formed English-language sentences. For final commits that are expected to spawn a Pull Request, please use Smart Commits such as this example: 
+```shell
+example$ git commit -S -am '#close X-issue-title
+>  #comment
+>  * Corrected the order of operations for variable population in the `doIt()` function.
+>  * Updated the input parameter types on `doIt()`.
+>  * Purchased Kennedy\'24 bumper sticker.
+> '
+[X-issue-title 9625f6b] ...
+example$ git push
+...
+```
+
+Also note in these exampels that commit signing is encouraged!
+
+### Submit Pull Request
+
+### Update from `main`
+Once the the Pull Request has been approved, a privileged committer will update the Version string on the `main` branch: 
+```shell
+example$ git tag X.Y.Z-<optional>-<string>
+example$ git push --tags
+example$ make mrproper version manpage
+example$ git commit -S -am 'Updated Version string to X.Y.Z-<optional>-<string>.'
+...
+example$ git push
+```
+
